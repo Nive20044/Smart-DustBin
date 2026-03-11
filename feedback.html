@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dustbin Feedback</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.feedback-box{
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+table{
+border-collapse:collapse;
+width:300px;
+text-align:center;
+}
+
+td{
+padding:10px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+margin-top:15px;
+background:#2ecc71;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="feedback-box">
+
+<h2>Dustbin Feedback</h2>
+
+<table>
+
+<tr>
+<td><input type="radio" name="feedback" value="Clean"></td>
+<td>Clean</td>
+</tr>
+
+<tr>
+<td><input type="radio" name="feedback" value="Overflowing"></td>
+<td>Overflowing</td>
+</tr>
+
+<tr>
+<td><input type="radio" name="feedback" value="Bad Smell"></td>
+<td>Bad Smell</td>
+</tr>
+
+<tr>
+<td><input type="radio" name="feedback" value="Damaged"></td>
+<td>Damaged</td>
+</tr>
+
+</table>
+
+<button onclick="submitFeedback()">Submit</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function submitFeedback(){
+
+var feedback=document.querySelector('input[name="feedback"]:checked');
+
+if(!feedback){
+alert("Please select feedback");
+return;
+}
+
+document.getElementById("msg").innerHTML="Thank you for your feedback!";
+
+}
+
+</script>
+
+</body>
+</html>
